@@ -25,14 +25,23 @@ function renderExperiences() {
   `).join("");
 }
 
+function projectVisual(project) {
+  if (project.image) {
+    return `<span class="project-visual" aria-hidden="true"><img class="project-visual-image" src="${project.image}" alt="" /></span>`;
+  }
+  return `
+    <span class="project-visual" aria-hidden="true">
+      <span class="visual-grid"></span>
+      <span class="visual-orb"></span>
+    </span>
+  `;
+}
+
 function projectCard(project, index) {
   return `
     <a class="project-card accent-${project.accent} reveal" href="projet.html?slug=${project.slug}" style="--delay:${index * 70}ms">
       <span class="project-meta">${project.category} <b>•</b> ${project.client}</span>
-      <span class="project-visual" aria-hidden="true">
-        <span class="visual-grid"></span>
-        <span class="visual-orb"></span>
-      </span>
+      ${projectVisual(project)}
       <span class="project-content">
         <strong>${project.title}</strong>
         <span>${project.description}</span>

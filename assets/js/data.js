@@ -31,27 +31,107 @@ const portfolioData = {
   projects: [
     {
       slug: "opt-nc-refonte",
+
+      image: "assets/images/opt-nc-couverture.png",
+
       title: "Refonte du site institutionnel de l’OPT-NC",
+
       category: "Site institutionnel",
+
       client: "OPT-NC",
+
       description:
-        "Audit UX, architecture de l’information, maquettes et développement d’une nouvelle expérience institutionnelle administrable.",
-      tags: ["UX/UI", "Drupal", "Figma"],
-      context: "Explique la situation de départ, le besoin, le client.",
+        "Refonte complète du site institutionnel de l’OPT-NC afin d'améliorer l'expérience utilisateur, moderniser l'interface et simplifier la gestion des contenus grâce à Drupal.",
+
+      tags: ["UX/UI", "Drupal", "Figma", "Design System", "Accessibilité"],
+
+      context:
+  "Le site institutionnel de l’OPT-NC ne répondait plus pleinement aux besoins d’information, d’orientation et de valorisation de l’établissement. Dans le cadre de sa transformation numérique, l’OPT-NC souhaitait moderniser son portail afin d’en faire une vitrine institutionnelle claire et un point d’entrée efficace vers ses différents services métiers. Le projet devait améliorer la lisibilité des contenus, simplifier les parcours et répondre aux attentes de publics variés, tout en respectant les exigences d’accessibilité et les contraintes de l’environnement Drupal existant.",
+
       demarche:
-        "Décris les étapes : audit, ateliers, wireframes, tests utilisateurs...",
+        "Le projet a débuté par un audit UX et fonctionnel de l'existant afin d'identifier les points de friction et les axes d'amélioration. Des ateliers avec les parties prenantes ont permis de définir les parcours utilisateurs prioritaires et de repenser l'architecture de l'information. Des wireframes puis des maquettes haute fidélité ont été réalisés sous Figma avant d'être validés au travers de revues fonctionnelles. L'intégration et le développement ont ensuite été réalisés sous Drupal, avec la création d'un thème personnalisé et la mise en place de composants réutilisables, d'un système de gestion de contenus flexible et d'une attention particulière portée à l'accessibilité, aux performances et au responsive design.",
+
       media: [
         {
           type: "image",
           src: "assets/images/opt-nc-maquette-1.png",
-          alt: "Maquette de la page d’accueil",
+          alt: "Figma du projet de refonte du site institutionnel de l’OPT-NC",
         },
-        { type: "video", youtubeId: "Rx5AjqFWR78" }, // juste l’ID après ?v= dans l’URL YouTube
+        {
+          type: "video",
+          youtubeId: "UcaXFZm1Fek",
+        },
       ],
+
       resultats:
-        "Ce que le projet a apporté concrètement (chiffres, retours, etc.).",
+        "Le nouveau site propose une navigation plus intuitive, une identité visuelle modernisée et une expérience homogène sur tous les supports. Les équipes de l'OPT-NC disposent désormais d'une administration simplifiée leur permettant de publier et mettre à jour les contenus de manière autonome. Cette refonte a également permis d'améliorer la lisibilité des informations, les performances du site et sa maintenabilité.",
+
       link: "https://www.opt.nc",
+
       accent: "orange",
+      featured: true,
+    },
+    {
+      slug: "matchareanc",
+      image: "assets/images/matchareanc-couverture.png",
+
+      title: "MatchAreaNC",
+
+      category: "Application web",
+
+      client: "Projet personnel",
+
+      description:
+        "Jeu web éducatif permettant d'associer les communes de Nouvelle-Calédonie à leur province. Développé pour sensibiliser les utilisateurs à la géographie du territoire à travers une expérience interactive et ludique.",
+
+      tags: [
+        "React",
+        "JavaScript",
+        "UX/UI",
+        "Open Data",
+        "Netlify"
+      ],
+
+      context:
+        "MatchAreaNC est né de l'envie de proposer un outil simple et ludique pour découvrir la géographie de la Nouvelle-Calédonie. En utilisant les données officielles de l'Open Data Nouvelle-Calédonie, le projet transforme un jeu de données public en une expérience pédagogique accessible à tous. L'objectif est de rendre l'apprentissage des communes et de leurs provinces plus interactif, tout en valorisant la réutilisation des données ouvertes.",
+
+      demarche:
+        "J'ai conçu l'ensemble du projet, de la réflexion UX au développement. Après avoir identifié les données géographiques disponibles sur la plateforme Open Data Nouvelle-Calédonie, j'ai conçu les parcours utilisateurs, réalisé les maquettes de l'interface puis développé l'application web. Une attention particulière a été portée à la simplicité des interactions, au responsive design et au retour visuel afin de proposer une expérience fluide et engageante. L'application est déployée sur Netlify et exploite directement les données officielles des communes de Nouvelle-Calédonie.",
+
+      media: [
+        {
+          type: "image",
+          src: "assets/images/matchareanc-figma.png",
+          alt: "Figma du projet MatchAreaNC"
+        },
+        {
+          type: "image",
+          src: "assets/images/matchareanc-home.png",
+          alt: "Écran d'accueil de MatchAreaNC"
+        },
+        {
+          type: "image",
+          src: "assets/images/matchareanc-game.png",
+          alt: "Interface du jeu MatchAreaNC"
+        },
+        {
+          type: "image",
+          src: "assets/images/matchareanc-loose-screen-mobile.png",
+          alt: "Interface du jeu MatchAreaNC"
+        },
+        {
+          type: "image",
+          src: "assets/images/matchareanc-win-screen-mobile.png",
+          alt: "Interface du jeu MatchAreaNC"
+        }
+      ],
+
+      resultats:
+        "Publié en mai 2026, MatchAreaNC démontre qu'il est possible de valoriser les données publiques à travers une application moderne et accessible. Le projet constitue une démonstration de mes compétences en UX/UI, développement front-end, intégration de données Open Data et déploiement d'applications web. Il met également en avant ma capacité à concevoir un produit complet, de l'idée jusqu'à sa mise en ligne.",
+
+      link: "https://kagu-matchareanc.netlify.app/",
+
+      accent: "purple",
       featured: true,
     },
     {
