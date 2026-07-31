@@ -8,13 +8,23 @@ function projectBlock(title, text) {
 }
 
 function mediaSlide(item) {
-  const inner = item.type === "video"
-    ? `
+  let inner;
+  if (item.type === "video") {
+    inner = `
       <div class="project-video">
         <iframe src="https://www.youtube.com/embed/${item.youtubeId}" title="Vidéo du projet" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
       </div>
-    `
-    : `<img class="project-image" src="${item.src}" alt="${item.alt || ""}" loading="lazy" />`;
+    `;
+  } else if (item.type === "pdf") {
+    inner = `
+      <div class="project-pdf">
+        <iframe src="${item.src}" title="${item.alt || "Document PDF"}" loading="lazy"></iframe>
+        <a class="project-pdf-link" href="${item.src}" target="_blank" rel="noreferrer">Ouvrir le PDF dans un nouvel onglet ↗</a>
+      </div>
+    `;
+  } else {
+    inner = `<img class="project-image" src="${item.src}" alt="${item.alt || ""}" loading="lazy" />`;
+  }
   return `<div class="carousel-slide">${inner}</div>`;
 }
 
@@ -55,6 +65,86 @@ function setupCarousel() {
   carousel.addEventListener("keydown", event => {
     if (event.key === "ArrowLeft") goTo(index - 1);
     if (event.key === "ArrowRight") goTo(index + 1);
+  });
+}
+
+function setupLightbox() {
+  const lightbox = document.querySelector("#lightbox");
+  const lightboxImage = document.querySelector("#lightbox-image");
+  const sections = document.querySelector("#project-sections");
+
+  function unzoom() {
+    lightboxImage.classList.remove("is-zoomed");
+    lightboxImage.style.width = "";
+    lightbox.scrollTo(0, 0);
+  }
+  function zoom() {
+    const fittedWidth = lightboxImage.getBoundingClientRect().width;
+    lightboxImage.classList.add("is-zoomed");
+    lightboxImage.style.width = `${fittedWidth * 2.2}px`;
+    lightbox.scrollLeft = (lightboxImage.offsetWidth - lightbox.clientWidth) / 2;
+    lightbox.scrollTop = (lightboxImage.offsetHeight - lightbox.clientHeight) / 2;
+  }
+
+  function open(src, alt) {
+    lightboxImage.src = src;
+    lightboxImage.alt = alt;
+    unzoom();
+    lightbox.classList.add("is-open");
+    document.body.classList.add("lightbox-open");
+  }
+  function close() {
+    lightbox.classList.remove("is-open");
+    unzoom();
+    lightboxImage.src = "";
+    document.body.classList.remove("lightbox-open");
+  }
+
+  sections.addEventListener("click", event => {
+    const image = event.target.closest(".carousel-slide .project-image");
+    if (image) open(image.src, image.alt);
+  });
+
+  let dragging = false;
+  let moved = false;
+  let startX = 0;
+  let startY = 0;
+  let startScrollLeft = 0;
+  let startScrollTop = 0;
+
+  lightboxImage.addEventListener("pointerdown", event => {
+    if (!lightboxImage.classList.contains("is-zoomed")) return;
+    dragging = true;
+    moved = false;
+    startX = event.clientX;
+    startY = event.clientY;
+    startScrollLeft = lightbox.scrollLeft;
+    startScrollTop = lightbox.scrollTop;
+    lightboxImage.setPointerCapture(event.pointerId);
+  });
+  lightboxImage.addEventListener("pointermove", event => {
+    if (!dragging) return;
+    const dx = event.clientX - startX;
+    const dy = event.clientY - startY;
+    if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+    lightbox.scrollLeft = startScrollLeft - dx;
+    lightbox.scrollTop = startScrollTop - dy;
+  });
+  lightboxImage.addEventListener("pointerup", event => {
+    dragging = false;
+    lightboxImage.releasePointerCapture(event.pointerId);
+  });
+  lightboxImage.addEventListener("click", event => {
+    event.stopPropagation();
+    if (moved) return;
+    if (lightboxImage.classList.contains("is-zoomed")) unzoom();
+    else zoom();
+  });
+  lightbox.addEventListener("click", event => {
+    if (event.target === lightbox || event.target.closest(".lightbox-close")) close();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") close();
   });
 }
 
@@ -101,6 +191,7 @@ function renderProject() {
   document.querySelector("#project-description").textContent = project.description;
   document.querySelector("#project-tags").innerHTML = project.tags.map(tag => `<span>${tag}</span>`).join("");
   renderSections(project);
+  setupLightbox();
 }
 
 renderProject();
