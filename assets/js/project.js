@@ -8,22 +8,23 @@ function projectBlock(title, text) {
 }
 
 function mediaSlide(item) {
+  const lang = getLang();
   let inner;
   if (item.type === "video") {
     inner = `
       <div class="project-video">
-        <iframe src="https://www.youtube.com/embed/${item.youtubeId}" title="Vidéo du projet" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <iframe src="https://www.youtube.com/embed/${item.youtubeId}" title="${t("projectPage.videoTitle")}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
       </div>
     `;
   } else if (item.type === "pdf") {
     inner = `
       <div class="project-pdf">
-        <iframe src="${item.src}" title="${item.alt || "Document PDF"}" loading="lazy"></iframe>
-        <a class="project-pdf-link" href="${item.src}" target="_blank" rel="noreferrer">Ouvrir le PDF dans un nouvel onglet ↗</a>
+        <iframe src="${item.src}" title="${(item.alt && item.alt[lang]) || t("projectPage.pdfTitle")}" loading="lazy"></iframe>
+        <a class="project-pdf-link" href="${item.src}" target="_blank" rel="noreferrer">${t("projectPage.openPdf")}</a>
       </div>
     `;
   } else {
-    inner = `<img class="project-image" src="${item.src}" alt="${item.alt || ""}" loading="lazy" />`;
+    inner = `<img class="project-image" src="${item.src}" alt="${(item.alt && item.alt[lang]) || ""}" loading="lazy" />`;
   }
   return `<div class="carousel-slide">${inner}</div>`;
 }
@@ -33,12 +34,12 @@ function renderCarousel(media) {
   if (media.length === 1) {
     return `<div class="project-carousel"><div class="carousel-track">${slides}</div></div>`;
   }
-  const dots = media.map((_, i) => `<button class="carousel-dot${i === 0 ? " is-active" : ""}" type="button" aria-label="Aller au média ${i + 1}" data-index="${i}"></button>`).join("");
+  const dots = media.map((_, i) => `<button class="carousel-dot${i === 0 ? " is-active" : ""}" type="button" aria-label="${t("projectPage.mediaGoTo")} ${i + 1}" data-index="${i}"></button>`).join("");
   return `
     <div class="project-carousel" tabindex="0">
       <div class="carousel-track">${slides}</div>
-      <button class="carousel-arrow carousel-prev" type="button" aria-label="Média précédent">‹</button>
-      <button class="carousel-arrow carousel-next" type="button" aria-label="Média suivant">›</button>
+      <button class="carousel-arrow carousel-prev" type="button" aria-label="${t("projectPage.mediaPrev")}">‹</button>
+      <button class="carousel-arrow carousel-next" type="button" aria-label="${t("projectPage.mediaNext")}">›</button>
       <div class="carousel-dots">${dots}</div>
     </div>
   `;
@@ -70,6 +71,9 @@ function setupCarousel() {
 
 function setupLightbox() {
   const lightbox = document.querySelector("#lightbox");
+  if (lightbox.dataset.wired) return;
+  lightbox.dataset.wired = "true";
+
   const lightboxImage = document.querySelector("#lightbox-image");
   const sections = document.querySelector("#project-sections");
 
@@ -149,22 +153,24 @@ function setupLightbox() {
 }
 
 function renderSections(project) {
+  const lang = getLang();
   const sections = document.querySelector("#project-sections");
   let html = "";
-  if (project.context) html += projectBlock("Contexte", project.context);
-  if (project.demarche) html += projectBlock("Démarche", project.demarche);
+  if (project.context) html += projectBlock(t("projectPage.context"), project.context[lang]);
+  if (project.demarche) html += projectBlock(t("projectPage.demarche"), project.demarche[lang]);
   if (project.media && project.media.length) {
     html += renderCarousel(project.media);
   }
-  if (project.resultats) html += projectBlock("Résultats", project.resultats);
+  if (project.resultats) html += projectBlock(t("projectPage.resultats"), project.resultats[lang]);
   if (project.link) {
-    html += `<a class="btn btn-primary project-link" href="${project.link}" target="_blank" rel="noreferrer">Voir le projet ↗</a>`;
+    html += `<a class="btn btn-primary project-link" href="${project.link}" target="_blank" rel="noreferrer">${t("projectPage.viewProject")}</a>`;
   }
   sections.innerHTML = html;
   setupCarousel();
 }
 
 function renderProject() {
+  const lang = getLang();
   const slug = new URLSearchParams(window.location.search).get("slug");
   const project = portfolioData.projects.find(item => item.slug === slug);
   const content = document.querySelector("#project-content");
@@ -172,27 +178,30 @@ function renderProject() {
   if (!project) {
     content.innerHTML = `
       <div class="project-not-found">
-        <p class="eyebrow">Projet introuvable</p>
-        <h1>Ce projet n’existe pas ou plus.</h1>
-        <p><a class="btn btn-primary" href="index.html#projets">Voir tous les projets</a></p>
+        <p class="eyebrow">${t("projectPage.notFoundEyebrow")}</p>
+        <h1>${t("projectPage.notFoundTitle")}</h1>
+        <p><a class="btn btn-primary" href="index.html#projets">${t("projectPage.notFoundCta")}</a></p>
       </div>
     `;
     return;
   }
 
-  document.title = `${project.title} — Angèle Kaloï`;
-  document.querySelector("#project-meta").textContent = `${project.category} · ${project.client}`;
-  document.querySelector("#project-title").textContent = project.title;
+  document.title = `${project.title[lang]} — Angèle Kaloï`;
+  document.querySelector("#project-meta").textContent = `${project.category[lang]} · ${project.client[lang]}`;
+  document.querySelector("#project-title").textContent = project.title[lang];
   const visual = document.querySelector("#project-visual");
   visual.classList.add(`accent-${project.accent}`);
   if (project.image) {
     visual.innerHTML = `<img class="project-visual-image" src="${project.image}" alt="" />`;
   }
-  document.querySelector("#project-description").textContent = project.description;
-  document.querySelector("#project-tags").innerHTML = project.tags.map(tag => `<span>${tag}</span>`).join("");
+  document.querySelector("#project-description").textContent = project.description[lang];
+  document.querySelector("#project-skills-heading").textContent = t("projectPage.skillsHeading");
+  document.querySelector("#project-tags").innerHTML = project.tags[lang].map(tag => `<span>${tag}</span>`).join("");
   renderSections(project);
   setupLightbox();
 }
 
+applyStaticTranslations();
 renderProject();
+setupLangToggle(renderProject);
 document.querySelector("#year").textContent = new Date().getFullYear();

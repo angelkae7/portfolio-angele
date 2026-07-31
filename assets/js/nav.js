@@ -12,4 +12,14 @@ function setupNav() {
   }));
 }
 
+function setupBackToTop() {
+  document.querySelectorAll(".back-to-top").forEach(link => {
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+}
+
 setupNav();
+setupBackToTop();

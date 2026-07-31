@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,26 +8,31 @@
   <title>Angèle Kaloï — Designer UX/UI & Développeuse front-end</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css" />
   <script defer src="assets/js/data.js"></script>
+  <script defer src="assets/js/i18n.js"></script>
   <script defer src="assets/js/nav.js"></script>
   <script defer src="assets/js/main.js"></script>
 </head>
+
 <body>
   <div class="page-noise" aria-hidden="true"></div>
 
   <nav class="nav-bar" aria-label="Navigation principale">
     <div class="nav container">
-      <a class="brand" href="#accueil" aria-label="Retour à l’accueil">
+      <a class="brand" href="#accueil" data-i18n-attr="aria-label:nav.home" aria-label="Retour à l’accueil">
         <span class="eyebrow">Portfolio 2026</span>
       </a>
-      <button class="menu-toggle" aria-expanded="false" aria-controls="main-menu">Menu</button>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="main-menu" data-i18n-attr="aria-label:nav.menu">Menu</button>
       <div class="nav-links" id="main-menu">
-        <a href="#experiences">Expériences</a>
-        <a href="#projets">Projets</a>
-        <a href="#apropos">À propos</a>
-        <a class="nav-cta" href="#contact">Me contacter</a>
+        <a href="#experiences" data-i18n="nav.experiences">Expériences</a>
+        <a href="#projets" data-i18n="nav.projects">Projets</a>
+        <a href="#apropos" data-i18n="nav.about">À propos</a>
+        <a class="nav-cta" href="#contact" data-i18n="nav.contact">Me contacter</a>
+        <button class="lang-toggle" type="button">EN</button>
       </div>
     </div>
   </nav>
@@ -40,16 +46,16 @@
       </div>
 
       <div class="hero-copy reveal">
-        <h1>Salut,<br>moi c’est <span>Angèle Kaloï</span></h1>
+        <h1 data-i18n="hero.greeting">Salut,<br>moi c’est <span>Angèle Kaloï</span></h1>
         <div class="role-line">
-          <span class="script-word">Créative</span>
-          <span class="role-word">front-end developer</span>
+          <span class="script-word" data-i18n="hero.creative">Créative</span>
+          <span class="role-word" data-i18n="hero.dev">front-end developer</span>
           <b class="role-word">&amp;</b>
-          <span class="role-blur">UX/UI <em>designer</em></span>
+          <span class="role-blur" data-i18n="hero.designer">UX/UI <em>designer</em></span>
         </div>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#projets">Voir mes projets</a>
-          <a class="btn btn-ghost" href="#contact">Parler d’un projet</a>
+          <a class="btn btn-primary" href="#projets" data-i18n="hero.ctaProjects">Voir mes projets</a>
+          <a class="btn btn-ghost" href="#contact" data-i18n="hero.ctaContact">Parler d’un projet</a>
         </div>
       </div>
     </div>
@@ -64,56 +70,66 @@
 
   <main>
     <section class="section section-experiences container" id="experiences">
-      <p class="eyebrow">Mon parcours</p>
+      <p class="eyebrow" data-i18n="experiencesSection.eyebrow">Mon parcours</p>
       <div class="section-title reveal">
-        <span class="title-script">Mes</span>
-        <h2>expériences</h2>
+        <span class="title-script" data-i18n="experiencesSection.script">Mes</span>
+        <h2 data-i18n="experiencesSection.title">expériences</h2>
       </div>
       <div id="experience-list" class="experience-list"></div>
     </section>
 
     <section class="section projects-section" id="projets">
       <div class="container">
-        <p class="eyebrow">Ce que j’ai conçu</p>
+        <p class="eyebrow" data-i18n="projectsSection.eyebrow">Ce que j’ai conçu</p>
         <div class="section-title reveal">
-          <span class="title-script">Projets</span>
-          <h2>sélectionnés</h2>
+          <span class="title-script" data-i18n="projectsSection.script">Projets</span>
+          <h2 data-i18n="projectsSection.title">sélectionnés</h2>
         </div>
         <div id="featured-projects" class="project-grid"></div>
       </div>
     </section>
 
     <section class="section container" id="experimentations">
-      <p class="eyebrow">Laboratoire personnel</p>
+      <p class="eyebrow" data-i18n="labSection.eyebrow">Laboratoire personnel</p>
       <div class="section-title reveal">
-        <span class="title-script">Projets</span>
-        <h2>expérimentaux</h2>
+        <span class="title-script" data-i18n="labSection.script">Projets</span>
+        <h2 data-i18n="labSection.title">expérimentaux</h2>
       </div>
       <div id="experimental-projects" class="experimental-list"></div>
     </section>
 
     <section class="section about-section" id="apropos">
+      <div class="skills-marquee" aria-hidden="true">
+        <div class="skills-marquee-track"></div>
+      </div>
+
       <div class="container about-grid">
         <div class="about-heading reveal">
-          <p class="eyebrow">À propos</p>
-          <h2>Créer du numérique utile, humain et accessible.</h2>
+          <p class="eyebrow" data-i18n="about.eyebrow">À propos</p>
+          <h2 data-i18n="about.title">Créer du numérique utile, humain et accessible.</h2>
         </div>
+
         <div class="about-copy reveal">
-          <p>Après un premier parcours en histoire, je me suis tournée vers le design d’expérience, le développement web et la création numérique. Cette double sensibilité me permet de comprendre un contexte, structurer l’information et transformer des besoins complexes en solutions concrètes.</p>
-          <p>Mon objectif à long terme est de contribuer à des services numériques plus simples, plus fiables et plus agréables, notamment pour accompagner la transition numérique en Nouvelle-Calédonie.</p>
-          <div class="skills" aria-label="Compétences principales">
-            <span>UX research</span><span>Figma</span><span>UI design</span><span>HTML/CSS/JS</span><span>Drupal</span><span>WordPress</span><span>Gestion de projet</span>
-          </div>
+          <p data-i18n="about.p1"></p>
+          <p data-i18n="about.p2"></p>
+          <p data-i18n="about.p3"></p>
         </div>
+      </div>
+
+      <ul class="sr-only skills-sr-list" aria-label="Compétences principales"></ul>
+
+      <div class="skills-marquee skills-marquee-reverse" aria-hidden="true">
+        <div class="skills-marquee-track"></div>
       </div>
     </section>
 
     <section class="section contact-section" id="contact">
       <div class="container contact-card reveal">
         <div>
-          <p class="eyebrow">Contact</p>
-          <h2>Un projet, une alternance ou une idée à développer ?</h2>
-          <p>Écrivez-moi pour échanger autour de vos besoins en UX/UI, conception produit ou développement front-end.</p>
+          <p class="eyebrow" data-i18n="contact.eyebrow">Contact</p>
+          <h2 data-i18n="contact.title">Un projet, une alternance ou une idée à développer ?</h2>
+          <p data-i18n="contact.text">Écrivez-moi pour échanger autour de vos besoins en UX/UI, conception produit ou développement front-end.
+          </p>
         </div>
         <div class="contact-actions">
           <a class="btn btn-light" href="mailto:angelekaloi@gmail.com">angelekaloi@gmail.com</a>
@@ -126,7 +142,8 @@
 
   <footer class="footer container">
     <span>© <span id="year"></span> Angèle Kaloï</span>
-    <a href="#accueil">Retour en haut ↑</a>
+    <a href="#accueil" class="back-to-top" data-i18n="footer.backToTop">Retour en haut ↑</a>
   </footer>
 </body>
+
 </html>

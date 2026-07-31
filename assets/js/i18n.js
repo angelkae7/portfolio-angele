@@ -1,0 +1,165 @@
+const translations = {
+  fr: {
+    nav: {
+      experiences: "Expériences",
+      projects: "Projets",
+      about: "À propos",
+      contact: "Me contacter",
+      home: "Retour à l’accueil",
+      menu: "Menu",
+    },
+    hero: {
+      greeting: "Salut,<br>moi c’est <span>Angèle Kaloï</span>",
+      creative: "Créative",
+      dev: "front-end developer",
+      designer: "UX/UI <em>designer</em>",
+      ctaProjects: "Voir mes projets",
+      ctaContact: "Parler d’un projet",
+    },
+    experiencesSection: { eyebrow: "Mon parcours", script: "Mes", title: "expériences" },
+    projectsSection: { eyebrow: "Ce que j’ai conçu", script: "Projets", title: "sélectionnés" },
+    labSection: { eyebrow: "Laboratoire personnel", script: "Projets", title: "expérimentaux" },
+    about: {
+      eyebrow: "À propos",
+      title: "Créer du numérique utile, humain et accessible.",
+      p1: "<strong>Designer UX/UI et développeuse web</strong>, je conçois des <strong>expériences numériques</strong> en combinant analyse des besoins, design d’interface et compétences techniques.",
+      p2: "<strong>Polyvalente et adaptable</strong>, je sais évoluer selon les enjeux d’un projet, collaborer avec différents interlocuteurs et développer continuellement mes compétences grâce à ma <strong>curiosité</strong> et mon envie d’apprendre.",
+      p3: "En parallèle de mes projets professionnels, j’explore régulièrement de nouveaux domaines créatifs comme le <strong>motion design</strong>, la <strong>3D</strong>, le <strong>développement créatif</strong> et le <strong>montage vidéo</strong>. Ces expérimentations nourrissent ma créativité et me permettent d’apporter une approche plus complète aux projets numériques.",
+    },
+    skillGroups: [
+      { label: "UX/UI Design", items: ["Recherche utilisateur", "Prototypage", "Figma"] },
+      { label: "Développement Front-end", items: ["HTML/CSS", "JavaScript", "React"] },
+      { label: "CMS & Expérience Web", items: ["Drupal", "WordPress", "Accessibilité"] },
+      { label: "Expériences immersives", items: ["Unity", "Blender", "TouchDesigner", "Meta Quest"] },
+      { label: "Création numérique", items: ["Suite Adobe", "Motion Design", "Montage vidéo"] },
+      { label: "Gestion de projet", items: ["Git/GitHub"] },
+    ],
+    contact: {
+      eyebrow: "Contact",
+      title: "Un projet, une alternance ou une idée à développer ?",
+      text: "Écrivez-moi pour échanger autour de vos besoins en UX/UI, conception produit ou développement front-end.",
+    },
+    footer: { backToTop: "Retour en haut ↑" },
+    projectPage: {
+      back: "← Retour aux projets",
+      skillsHeading: "Ce que j’ai travaillé",
+      context: "Contexte",
+      demarche: "Démarche",
+      resultats: "Résultats",
+      viewProject: "Voir le projet ↗",
+      openPdf: "Ouvrir le PDF dans un nouvel onglet ↗",
+      pdfTitle: "Document PDF",
+      videoTitle: "Vidéo du projet",
+      notFoundEyebrow: "Projet introuvable",
+      notFoundTitle: "Ce projet n’existe pas ou plus.",
+      notFoundCta: "Voir tous les projets",
+      mediaPrev: "Média précédent",
+      mediaNext: "Média suivant",
+      mediaGoTo: "Aller au média",
+      close: "Fermer",
+    },
+  },
+  en: {
+    nav: {
+      experiences: "Experience",
+      projects: "Projects",
+      about: "About",
+      contact: "Contact me",
+      home: "Back to home",
+      menu: "Menu",
+    },
+    hero: {
+      greeting: "Hi,<br>I’m <span>Angèle Kaloï</span>",
+      creative: "Creative",
+      dev: "front-end developer",
+      designer: "UX/UI <em>designer</em>",
+      ctaProjects: "See my projects",
+      ctaContact: "Discuss a project",
+    },
+    experiencesSection: { eyebrow: "My journey", script: "My", title: "experience" },
+    projectsSection: { eyebrow: "What I’ve designed", script: "Selected", title: "projects" },
+    labSection: { eyebrow: "Personal lab", script: "Experimental", title: "projects" },
+    about: {
+      eyebrow: "About",
+      title: "Creating digital work that’s useful, human and accessible.",
+      p1: "<strong>UX/UI designer and web developer</strong>, I design <strong>digital experiences</strong> by combining needs analysis, interface design and technical skills.",
+      p2: "<strong>Versatile and adaptable</strong>, I know how to adjust to a project’s challenges, work with different stakeholders and keep developing my skills thanks to my <strong>curiosity</strong> and eagerness to learn.",
+      p3: "Alongside my professional projects, I regularly explore new creative fields such as <strong>motion design</strong>, <strong>3D</strong>, <strong>creative development</strong> and <strong>video editing</strong>. These experiments feed my creativity and let me bring a more complete approach to digital projects.",
+    },
+    skillGroups: [
+      { label: "UX/UI Design", items: ["User Research", "Prototyping", "Figma"] },
+      { label: "Front-end Development", items: ["HTML/CSS", "JavaScript", "React"] },
+      { label: "CMS & Web Experience", items: ["Drupal", "WordPress", "Accessibility"] },
+      { label: "Immersive Experiences", items: ["Unity", "Blender", "TouchDesigner", "Meta Quest"] },
+      { label: "Digital Creation", items: ["Adobe Suite", "Motion Design", "Video Editing"] },
+      { label: "Project Management", items: ["Git/GitHub"] },
+    ],
+    contact: {
+      eyebrow: "Contact",
+      title: "A project, an apprenticeship, or an idea to develop?",
+      text: "Get in touch to talk about your needs in UX/UI, product design or front-end development.",
+    },
+    footer: { backToTop: "Back to top ↑" },
+    projectPage: {
+      back: "← Back to projects",
+      skillsHeading: "What I worked on",
+      context: "Context",
+      demarche: "Approach",
+      resultats: "Results",
+      viewProject: "View project ↗",
+      openPdf: "Open PDF in a new tab ↗",
+      pdfTitle: "PDF document",
+      videoTitle: "Project video",
+      notFoundEyebrow: "Project not found",
+      notFoundTitle: "This project no longer exists.",
+      notFoundCta: "See all projects",
+      mediaPrev: "Previous media",
+      mediaNext: "Next media",
+      mediaGoTo: "Go to media",
+      close: "Close",
+    },
+  },
+};
+
+function getLang() {
+  return localStorage.getItem("lang") === "en" ? "en" : "fr";
+}
+
+function t(path) {
+  return path.split(".").reduce((obj, key) => (obj != null ? obj[key] : undefined), translations[getLang()]);
+}
+
+function applyStaticTranslations() {
+  document.documentElement.lang = getLang();
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const value = t(el.dataset.i18n);
+    if (value !== undefined) el.innerHTML = value;
+  });
+  document.querySelectorAll("[data-i18n-attr]").forEach(el => {
+    el.dataset.i18nAttr.split(";").forEach(pair => {
+      const [attr, key] = pair.split(":");
+      const value = t(key);
+      if (value !== undefined) el.setAttribute(attr, value);
+    });
+  });
+}
+
+function setupLangToggle(onChange) {
+  const buttons = document.querySelectorAll(".lang-toggle");
+  function render() {
+    const current = getLang();
+    buttons.forEach(btn => {
+      btn.textContent = current === "fr" ? "EN" : "FR";
+      btn.setAttribute("aria-label", current === "fr" ? "Switch to English" : "Passer en français");
+    });
+  }
+  buttons.forEach(btn => btn.addEventListener("click", () => {
+    localStorage.setItem("lang", getLang() === "fr" ? "en" : "fr");
+    applyStaticTranslations();
+    render();
+    if (onChange) onChange();
+  }));
+  render();
+}
+
+document.documentElement.lang = getLang();
