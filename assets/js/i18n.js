@@ -36,7 +36,7 @@ const translations = {
     ],
     contact: {
       eyebrow: "Contact",
-      title: "Un projet, une alternance ou une idée à développer ?",
+      title: "Un projet, un stage/une alternance ou une idée à développer ?",
       text: "Écrivez-moi pour échanger autour de vos besoins en UX/UI, conception produit ou développement front-end.",
     },
     footer: { backToTop: "Retour en haut ↑" },
@@ -96,7 +96,7 @@ const translations = {
     ],
     contact: {
       eyebrow: "Contact",
-      title: "A project, an apprenticeship, or an idea to develop?",
+      title: "A project, an internship/apprenticeship, or an idea to develop?",
       text: "Get in touch to talk about your needs in UX/UI, product design or front-end development.",
     },
     footer: { backToTop: "Back to top ↑" },

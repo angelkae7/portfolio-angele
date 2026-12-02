@@ -23,7 +23,7 @@ const portfolioData = {
         fr: "Designer web & intégratrice",
         en: "Web Designer & Front-end Integrator",
       },
-      period: { fr: "Projet universitaire", en: "University project" },
+      period: { fr: "Stage · 2024", en: "Internship · 2024" },
       logo: "assets/images/logo-isea-nc.png",
       description: {
         fr: "Conception d’une interface scientifique claire et accessible, organisation des contenus et réalisation d’une identité visuelle cohérente pour valoriser les travaux de recherche.",
