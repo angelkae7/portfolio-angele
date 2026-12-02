@@ -92,7 +92,7 @@ gap:8px 14px; font-size:clamp(46px, 2.8vw, 78px); font-weight:300; color:#585858
   .skills-marquee { overflow-x:auto; }
 }
 
-.hero-actions { display:flex; gap:12px; margin-top:70px; margin-left:100px; }
+.hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:70px; margin-left:100px; }
 .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 20px; border-radius:999px; border:1px solid transparent; font-weight:600; transition:.25s ease; }
 .btn:hover { transform:translateY(-2px); }
 .btn-primary { background:var(--orange); color:#fff; box-shadow:0 10px 30px rgba(233,91,15,.25); }

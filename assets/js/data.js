@@ -107,7 +107,7 @@ const portfolioData = {
         en: "The new site offers more intuitive navigation, a modernized visual identity and a consistent experience across all devices. OPT-NC’s teams now have a simplified back office that lets them publish and update content independently. This redesign also improved information readability, site performance and maintainability.",
       },
 
-      link: "https://www.opt.nc",
+      link: "",
 
       accent: "orange",
       featured: true,

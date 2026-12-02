@@ -15,6 +15,7 @@ const translations = {
       designer: "UX/UI <em>designer</em>",
       ctaProjects: "Voir mes projets",
       ctaContact: "Parler d’un projet",
+      ctaCv: "Voir mon CV",
     },
     experiencesSection: { eyebrow: "Mon parcours", script: "Mes", title: "expériences" },
     projectsSection: { eyebrow: "Ce que j’ai conçu", script: "Projets", title: "sélectionnés" },
@@ -38,6 +39,7 @@ const translations = {
       eyebrow: "Contact",
       title: "Un projet, un stage/une alternance ou une idée à développer ?",
       text: "Écrivez-moi pour échanger autour de vos besoins en UX/UI, conception produit ou développement front-end.",
+      cv: "Mon CV ↗",
     },
     footer: { backToTop: "Retour en haut ↑" },
     projectPage: {
@@ -75,6 +77,7 @@ const translations = {
       designer: "UX/UI <em>designer</em>",
       ctaProjects: "See my projects",
       ctaContact: "Discuss a project",
+      ctaCv: "View my resume",
     },
     experiencesSection: { eyebrow: "My journey", script: "My", title: "experience" },
     projectsSection: { eyebrow: "What I’ve designed", script: "Selected", title: "projects" },
@@ -98,6 +101,7 @@ const translations = {
       eyebrow: "Contact",
       title: "A project, an internship/apprenticeship, or an idea to develop?",
       text: "Get in touch to talk about your needs in UX/UI, product design or front-end development.",
+      cv: "My resume ↗",
     },
     footer: { backToTop: "Back to top ↑" },
     projectPage: {
