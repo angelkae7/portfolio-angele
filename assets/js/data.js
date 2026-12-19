@@ -137,7 +137,7 @@ const portfolioData = {
 
       category: { fr: "Application web", en: "Web application" },
 
-      client: { fr: "Projet personnel", en: "Personal project" },
+      client: { fr: "Projet personnel · Kagu App", en: "Personal project · Kagu App" },
 
       description: {
         fr: "Jeu web éducatif permettant d'associer les communes de Nouvelle-Calédonie à leur province. Développé pour sensibiliser les utilisateurs à la géographie du territoire à travers une expérience interactive et ludique.",
@@ -150,16 +150,56 @@ const portfolioData = {
       },
 
       context: {
-        fr: "MatchAreaNC est né de l'envie de proposer un outil simple et ludique pour découvrir la géographie de la Nouvelle-Calédonie. En utilisant les données officielles de l'Open Data Nouvelle-Calédonie, le projet transforme un jeu de données public en une expérience pédagogique accessible à tous. L'objectif est de rendre l'apprentissage des communes et de leurs provinces plus interactif, tout en valorisant la réutilisation des données ouvertes.",
-        en: "MatchAreaNC grew out of a wish to offer a simple, playful way to discover New Caledonia’s geography. Using official data from New Caledonia’s Open Data platform, the project turns a public dataset into a learning experience accessible to everyone. The goal is to make learning about municipalities and their provinces more interactive, while highlighting the value of reusing open data.",
+        fr: "MatchAreaNC est né de l'envie de proposer un outil simple et ludique pour découvrir la géographie de la Nouvelle-Calédonie. En utilisant les données officielles de l'Open Data Nouvelle-Calédonie, le projet transforme un jeu de données public en une expérience pédagogique accessible à tous. L'objectif est de rendre l'apprentissage des communes et de leurs provinces plus interactif, tout en valorisant la réutilisation des données ouvertes. MatchAreaNC est aujourd'hui le jeu de géographie de Kagu App, une plateforme éducative pour les enfants de 3 à 11 ans, avec P'tit Kagu comme mascotte et le slogan « J'apprends en jouant, ici chez nous ».",
+        en: "MatchAreaNC grew out of a wish to offer a simple, playful way to discover New Caledonia’s geography. Using official data from New Caledonia’s Open Data platform, the project turns a public dataset into a learning experience accessible to everyone. The goal is to make learning about municipalities and their provinces more interactive, while highlighting the value of reusing open data. MatchAreaNC is now the geography game of Kagu App, an educational platform for children aged 3 to 11, with P'tit Kagu as its mascot.",
       },
 
       demarche: {
-        fr: "J'ai conçu l'ensemble du projet, de la réflexion UX au développement. Après avoir identifié les données géographiques disponibles sur la plateforme Open Data Nouvelle-Calédonie, j'ai conçu les parcours utilisateurs, réalisé les maquettes de l'interface puis développé l'application web. Une attention particulière a été portée à la simplicité des interactions, au responsive design et au retour visuel afin de proposer une expérience fluide et engageante. L'application est déployée sur Netlify et exploite directement les données officielles des communes de Nouvelle-Calédonie.",
-        en: "I designed the entire project, from UX thinking to development. After identifying the geographic data available on New Caledonia’s Open Data platform, I designed the user flows, built the interface mockups and then developed the web app. Particular attention was paid to keeping interactions simple, to responsive design and to visual feedback, in order to deliver a smooth, engaging experience. The app is deployed on Netlify and directly uses official data on New Caledonia’s municipalities.",
+        fr: "J'ai conçu l'ensemble du projet, de la réflexion UX au développement. Après avoir identifié les données géographiques disponibles sur la plateforme Open Data Nouvelle-Calédonie, j'ai conçu les parcours utilisateurs, réalisé les maquettes de l'interface puis développé l'application web. Une attention particulière a été portée à la simplicité des interactions, au responsive design et au retour visuel afin de proposer une expérience fluide et engageante. L'application est déployée sur Netlify et exploite directement les données officielles des communes de Nouvelle-Calédonie. Pour Kagu App, j'ai ensuite créé l'identité de marque, le personnage de P'tit Kagu et ses expressions, un design system dans Figma, puis les écrans de la plateforme, des wireframes basse fidélité jusqu'aux maquettes mobiles et tablettes.",
+        en: "I designed the entire project, from UX thinking to development. After identifying the geographic data available on New Caledonia’s Open Data platform, I designed the user flows, built the interface mockups and then developed the web app. Particular attention was paid to keeping interactions simple, to responsive design and to visual feedback, in order to deliver a smooth, engaging experience. The app is deployed on Netlify and directly uses official data on New Caledonia’s municipalities. For Kagu App, I then created the brand identity, the P'tit Kagu character and its expressions, a design system in Figma, and the platform screens, from low-fidelity wireframes to mobile and tablet mockups.",
       },
 
       media: [
+        {
+          type: "image",
+          src: "assets/images/kagu-wireframe-maquette.png",
+          alt: {
+            fr: "Du wireframe basse fidélité à la maquette finale du jeu de géographie",
+            en: "From low-fidelity wireframe to final mockup of the geography game",
+          },
+        },
+        {
+          type: "image",
+          src: "assets/images/kagu-tablette-geographie.png",
+          alt: {
+            fr: "Maquette tablette du jeu de géographie Kagu App",
+            en: "Tablet mockup of the Kagu App geography game",
+          },
+        },
+        {
+          type: "image",
+          src: "assets/images/kagu-ecrans-mobile.png",
+          alt: {
+            fr: "Écrans mobiles : jeu de géographie et retour de bonne réponse",
+            en: "Mobile screens: geography game and correct-answer feedback",
+          },
+        },
+        {
+          type: "image",
+          src: "assets/images/kagu-ptit-kagu.png",
+          alt: {
+            fr: "P'tit Kagu, la mascotte, et ses expressions",
+            en: "P'tit Kagu, the mascot, and its expressions",
+          },
+        },
+        {
+          type: "image",
+          src: "assets/images/kagu-design-system-couleurs.png",
+          alt: {
+            fr: "Design system Kagu App : couleurs et leurs rôles",
+            en: "Kagu App design system: colors and their roles",
+          },
+        },
         {
           type: "image",
           src: "assets/images/matchareanc-figma.png",
@@ -309,7 +349,7 @@ const portfolioData = {
     },
     {
       slug: "visualcom-nc-audit",
-      image: "assets/images/home-page-visualcom.png",
+      image: "assets/images/visualcom-identite-couverture.png",
       title: {
         fr: "Audit et refonte de VisualCom NC",
         en: "VisualCom NC UX/UI Audit & Redesign",
@@ -320,8 +360,8 @@ const portfolioData = {
       },
       client: { fr: "Projet auto-initié", en: "Self-initiated project" },
       description: {
-        fr: "Audit UX/UI complet et proposition de refonte pour VisualCom NC, agence de communication calédonienne — réalisé en démarche personnelle pour développer ma pratique de l'audit.",
-        en: "Complete UX/UI audit and redesign proposal for VisualCom NC, a New Caledonian communication agency — carried out as a personal initiative to develop my audit practice.",
+        fr: "Audit UX/UI complet et proposition de refonte pour VisualCom NC, agence de communication calédonienne. Projet réalisé en démarche personnelle pour développer ma pratique de l'audit.",
+        en: "Complete UX/UI audit and redesign proposal for VisualCom NC, a New Caledonian communication agency. Carried out as a personal initiative to develop my audit practice.",
       },
       tags: {
         fr: ["Audit UX", "Wireframes", "Design system", "WordPress", "Figma"],
