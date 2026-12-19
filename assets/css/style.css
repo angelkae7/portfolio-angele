@@ -92,7 +92,9 @@ gap:8px 14px; font-size:clamp(46px, 2.8vw, 78px); font-weight:300; color:#585858
   .skills-marquee { overflow-x:auto; }
 }
 
-.hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:70px; margin-left:100px; }
+.availability { display:inline-flex; align-items:center; gap:10px; margin:48px 0 0 100px; padding:8px 16px; border-radius:999px; background:#fff; border:1px solid var(--line); color:var(--brown); font-weight:600; font-size:15px; }
+.availability::before { content:""; width:9px; height:9px; border-radius:50%; background:#2E9E5B; box-shadow:0 0 0 4px rgba(46,158,91,.18); }
+.hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:20px; margin-left:100px; }
 .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 20px; border-radius:999px; border:1px solid transparent; font-weight:600; transition:.25s ease; }
 .btn:hover { transform:translateY(-2px); }
 .btn-primary { background:var(--orange); color:#fff; box-shadow:0 10px 30px rgba(233,91,15,.25); }
@@ -253,6 +255,7 @@ body.lightbox-open { overflow:hidden; }
   .hero-portrait-wrap { justify-self:center; }
   .hero-copy { margin:auto; }
   .role-line, .hero-actions { justify-content:center; margin-left:0; }
+  .availability { margin-left:0; }
   .hero-shape { opacity:.45; }
   .contact-card { grid-template-columns:1fr; }
   .about-grid { gap:50px; }

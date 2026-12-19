@@ -1,12 +1,29 @@
 const portfolioData = {
   experiences: [
     {
+      company: "Relier les Vies · OPT-NC",
+      role: {
+        fr: "Designer UX/UI & développeuse front-end",
+        en: "UX/UI Designer & Front-end Developer",
+      },
+      period: { fr: "Freelance · 2026", en: "Freelance · 2026" },
+      logo: "assets/images/logo-opt-nc.png",
+      description: {
+        fr: "Expérience interactive sur totem tactile qui retrace l’histoire des télécommunications en Nouvelle-Calédonie : frise chronologique, archives, quiz et cartographie du réseau.",
+        en: "Interactive touchscreen kiosk experience tracing the history of telecommunications in New Caledonia: timeline, archives, quizzes and a network map.",
+      },
+      tags: {
+        fr: ["UX/UI", "JavaScript", "WordPress API", "Leaflet"],
+        en: ["UX/UI", "JavaScript", "WordPress API", "Leaflet"],
+      },
+    },
+    {
       company: "OPT-NC",
       role: {
         fr: "Designer UX/UI & développeuse web",
         en: "UX/UI Designer & Web Developer",
       },
-      period: { fr: "Alternance · 2025", en: "Apprenticeship · 2025" },
+      period: { fr: "Alternance · 2025 à 2026", en: "Apprenticeship · 2025 to 2026" },
       logo: "assets/images/logo-opt-nc.png",
       description: {
         fr: "Audit, conception et refonte du site institutionnel de l’OPT-NC. Création des maquettes Figma, structuration Drupal, intégration des composants et préparation de la documentation de passation.",
