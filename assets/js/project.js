@@ -186,8 +186,8 @@ function renderProject() {
     return;
   }
 
-  document.title = `${project.title[lang]} — Angèle Kaloï`;
-  document.querySelector("#project-meta").textContent = `${project.category[lang]} · ${project.client[lang]}`;
+  document.title = `${project.title[lang]} | Angèle Kaloï`;
+  document.querySelector("#project-meta").textContent = `${project.category[lang]}, ${project.client[lang]}`;
   document.querySelector("#project-title").textContent = project.title[lang];
   const visual = document.querySelector("#project-visual");
   visual.classList.add(`accent-${project.accent}`);

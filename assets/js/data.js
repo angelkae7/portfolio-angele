@@ -1,71 +1,71 @@
 const portfolioData = {
   experiences: [
     {
-      company: "Relier les Vies · OPT-NC",
+      company: "Relier les Vies, OPT-NC",
       role: {
-        fr: "Designer UX/UI & développeuse front-end",
-        en: "UX/UI Designer & Front-end Developer",
+        fr: "Designer UX/UI et développeuse front-end",
+        en: "UX/UI Designer and Front-end Developer",
       },
-      period: { fr: "Freelance · 2026", en: "Freelance · 2026" },
+      period: { fr: "Freelance, 2026", en: "Freelance, 2026" },
       logo: "assets/images/logo-opt-nc.png",
       description: {
         fr: "Expérience interactive sur totem tactile qui retrace l’histoire des télécommunications en Nouvelle-Calédonie : frise chronologique, archives, quiz et cartographie du réseau.",
         en: "Interactive touchscreen kiosk experience tracing the history of telecommunications in New Caledonia: timeline, archives, quizzes and a network map.",
       },
       tags: {
-        fr: ["UX/UI", "JavaScript", "WordPress API", "Leaflet"],
-        en: ["UX/UI", "JavaScript", "WordPress API", "Leaflet"],
+        fr: ["UX/UI", "JavaScript", "WordPress API", "Leaflet", "IA", "Figma"],
+        en: ["UX/UI", "JavaScript", "WordPress API", "Leaflet", "AI", "Figma"],
       },
     },
     {
       company: "OPT-NC",
       role: {
-        fr: "Designer UX/UI & développeuse web",
-        en: "UX/UI Designer & Web Developer",
+        fr: "Designer UX/UI et développeuse web",
+        en: "UX/UI Designer and Web Developer",
       },
-      period: { fr: "Alternance · 2025 à 2026", en: "Apprenticeship · 2025 to 2026" },
+      period: { fr: "Alternance de 13 mois, 2025 à 2026", en: "13-month apprenticeship, 2025 to 2026" },
       logo: "assets/images/logo-opt-nc.png",
       description: {
-        fr: "Audit, conception et refonte du site institutionnel de l’OPT-NC. Création des maquettes Figma, structuration Drupal, intégration des composants et préparation de la documentation de passation.",
-        en: "Audit, design and redesign of OPT-NC’s institutional website. Created Figma mockups, structured the Drupal architecture, integrated components and prepared handover documentation.",
+        fr: "Audit, conception et refonte du site institutionnel de l’OPT-NC. Maquettes sur Figma, configuration et développement backend sous Drupal, intégration des composants Twig. Rédaction du document technique de passation.",
+        en: "Audit, design and redesign of OPT-NC’s institutional website. Figma mockups, backend configuration and development in Drupal, integration of Twig components. Wrote the technical handover document.",
       },
       tags: {
-        fr: ["Audit UX", "Figma", "Drupal", "Accessibilité"],
-        en: ["UX Audit", "Figma", "Drupal", "Accessibility"],
+        fr: ["Audit UX", "Figma", "Drupal", "Twig", "Accessibilité", "Docker"],
+        en: ["UX Audit", "Figma", "Drupal", "Twig", "Accessibility", "Docker"],
       },
     },
     {
-      company: "Institut des Sciences Exactes et Appliquées",
+      company: "ISEA, Institut des Sciences Exactes et Appliquées",
       role: {
-        fr: "Designer web & intégratrice",
-        en: "Web Designer & Front-end Integrator",
+        fr: "Designer graphique et web",
+        en: "Graphic and Web Designer",
       },
-      period: { fr: "Stage · 2024", en: "Internship · 2024" },
+      period: { fr: "Stage de 2 mois, 2024", en: "2-month internship, 2024" },
       logo: "assets/images/logo-isea-nc.png",
       description: {
-        fr: "Conception d’une interface scientifique claire et accessible, organisation des contenus et réalisation d’une identité visuelle cohérente pour valoriser les travaux de recherche.",
-        en: "Designed a clear, accessible scientific interface, organized content and built a consistent visual identity to showcase research work.",
+        fr: "Identité visuelle et site web du projet de recherche ANR SITI. Logo, charte graphique, zoning, maquettes et intégration WordPress. Travail en méthode agile avec l’équipe de recherche.",
+        en: "Visual identity and website for the ANR SITI research project. Logo, brand guidelines, zoning, mockups and WordPress integration. Agile work with the research team.",
       },
       tags: {
-        fr: ["WordPress", "Figma", "UI design", "Responsive"],
-        en: ["WordPress", "Figma", "UI design", "Responsive"],
+        fr: ["Figma", "Illustrator", "WordPress", "Identité visuelle", "Agile"],
+        en: ["Figma", "Illustrator", "WordPress", "Visual identity", "Agile"],
       },
     },
     {
       company: "Canal+ Calédonie",
       role: {
-        fr: "Stagiaire communication numérique",
-        en: "Digital Communication Intern",
+        fr: "Graphiste et motion designer",
+        en: "Graphic Designer and Motion Designer",
       },
-      period: { fr: "Stage · 2023", en: "Internship · 2023" },
+      period: { fr: "Stage d’un mois, 2023", en: "1-month internship, 2023" },
       logo: "assets/images/logo-canalplus-nc.png",
       description: {
-        fr: "Création de supports graphiques et participation à la production de contenus numériques pour accompagner les actions de communication de Canal+ Calédonie.",
-        en: "Created graphic materials and contributed to digital content production supporting Canal+ Calédonie’s communication campaigns.",
+        fr: "Production de supports visuels et vidéo pour la communication interne et externe : invitations événementielles, refonte de logos, vidéo promotionnelle animée.",
+        en: "Produced visual and video materials for internal and external communication: event invitations, logo redesigns, an animated promotional video.",
       },
       tags: {
-        fr: ["Illustrator", "Communication", "Création visuelle"],
-        en: ["Illustrator", "Communication", "Visual Design"],
+        fr: ["Motion design", "After Effects", "Premiere Pro", "InDesign"],
+        en: ["Motion design", "After Effects", "Premiere Pro", "InDesign"],
       },
     },
   ],
@@ -137,7 +137,7 @@ const portfolioData = {
 
       category: { fr: "Application web", en: "Web application" },
 
-      client: { fr: "Projet personnel · Kagu App", en: "Personal project · Kagu App" },
+      client: { fr: "Projet personnel", en: "Personal project" },
 
       description: {
         fr: "Jeu web éducatif permettant d'associer les communes de Nouvelle-Calédonie à leur province. Développé pour sensibiliser les utilisateurs à la géographie du territoire à travers une expérience interactive et ludique.",
@@ -281,7 +281,7 @@ const portfolioData = {
           "WordPress API",
           "Leaflet",
           "Accessibility",
-          "AI & content generation",
+          "AI and content generation",
           "UX/UI",
           "Figma",
         ],
@@ -352,11 +352,11 @@ const portfolioData = {
       image: "assets/images/visualcom-identite-couverture.png",
       title: {
         fr: "Audit et refonte de VisualCom NC",
-        en: "VisualCom NC UX/UI Audit & Redesign",
+        en: "VisualCom NC UX/UI Audit and Redesign",
       },
       category: {
-        fr: "Audit UX/UI · Projet personnel",
-        en: "UX/UI Audit · Personal project",
+        fr: "Audit UX/UI",
+        en: "UX/UI audit",
       },
       client: { fr: "Projet auto-initié", en: "Self-initiated project" },
       description: {

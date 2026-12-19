@@ -66,7 +66,7 @@ function projectListItem(project, index) {
         <span>${project.description[lang]}</span>
       </span>
       <span class="experimental-meta">
-        <span>${project.tags[lang].join(" · ")}</span>
+        <span>${project.tags[lang].join(", ")}</span>
         <span class="project-arrow">↗</span>
       </span>
     </a>
