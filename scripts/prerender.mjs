@@ -18,7 +18,7 @@ const lang = "fr";
 const tr = translations[lang];
 const ordered = [...portfolioData.projects.filter((p) => p.slug === "relier-les-vies"), ...portfolioData.projects.filter((p) => p.slug !== "relier-les-vies")];
 const blocks = {
-  experiences: portfolioData.experiences.map((e, i) => T.timelineItem(e, lang, i)).join(""),
+  experiences: [...portfolioData.experiences].reverse().map((e, i) => T.timelineItem(e, lang, i)).join(""),
   projects: ordered.map((p, i) => T.workCard(p, lang, i)).join(""),
   tools: tr.skillGroups.map((g, i) => T.toolGroup(g, i)).join(""),
   "about.p1": tr.about.p1,

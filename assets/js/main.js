@@ -8,7 +8,7 @@ function orderedProjects() {
 function renderExperiences() {
   const lang = getLang();
   document.querySelector("#experience-list").innerHTML =
-    portfolioData.experiences.map((item, i) => T.timelineItem(item, lang, i)).join("");
+    [...portfolioData.experiences].reverse().map((item, i) => T.timelineItem(item, lang, i)).join("");
 }
 
 function renderProjects() {
