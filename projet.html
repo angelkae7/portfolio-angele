@@ -5,65 +5,67 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Détail d’un projet du portfolio d’Angèle Kaloï, designer UX/UI et développeuse front-end." />
   <title>Projet | Angèle Kaloï</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preload" href="assets/fonts/league-spartan-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css" />
   <script defer src="assets/js/data.js"></script>
   <script defer src="assets/js/i18n.js"></script>
   <script defer src="assets/js/nav.js"></script>
   <script defer src="assets/js/project.js"></script>
+  <script defer src="assets/js/sound.js"></script>
+  <script defer src="assets/js/motion.js"></script>
 </head>
 <body>
-  <div class="page-noise" aria-hidden="true"></div>
+  <a class="skip" href="#main">Aller au contenu</a>
 
   <nav class="nav-bar" id="top" aria-label="Navigation principale">
     <div class="nav container">
-      <a class="brand" href="index.html#accueil" data-i18n-attr="aria-label:nav.home" aria-label="Retour à l’accueil">
-        <span class="eyebrow">Portfolio 2026</span>
-      </a>
-      <button class="menu-toggle" aria-expanded="false" aria-controls="main-menu" data-i18n-attr="aria-label:nav.menu">Menu</button>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="main-menu" data-i18n-attr="aria-label:nav.menu" aria-label="Menu">Menu</button>
       <div class="nav-links" id="main-menu">
-        <a href="index.html#experiences" data-i18n="nav.experiences">Expériences</a>
         <a href="index.html#projets" data-i18n="nav.projects">Projets</a>
+        <a href="index.html#experiences" data-i18n="nav.experiences">Expériences</a>
         <a href="index.html#apropos" data-i18n="nav.about">À propos</a>
+        <a href="assets/documents/CV_Angele-KALOI.pdf" target="_blank" rel="noreferrer" data-i18n="hero.ctaCv">CV</a>
         <a class="nav-cta" href="index.html#contact" data-i18n="nav.contact">Me contacter</a>
+      </div>
+      <a class="brand" href="index.html#accueil" data-i18n-attr="aria-label:nav.home" aria-label="Retour à l’accueil">Angèle Kaloï</a>
+      <div class="nav-tools">
+        <button class="sound-toggle" type="button" data-sound-toggle aria-pressed="false">Son coupé</button>
         <button class="lang-toggle" type="button">EN</button>
       </div>
     </div>
   </nav>
 
-  <main>
-    <section class="section project-page container" id="project-page">
-      <a class="back-link" href="index.html#projets" data-i18n="projectPage.back">← Retour aux projets</a>
+  <main id="main">
+    <section class="project-page container" id="project-page">
+      <a class="back-link text-link" href="index.html#projets" data-i18n="projectPage.back">Retour aux projets</a>
 
       <div id="project-content">
         <div class="project-page-head">
-          <p class="eyebrow" id="project-meta"></p>
+          <p class="label muted" id="project-meta"></p>
           <h1 id="project-title"></h1>
+          <p class="lead project-page-description" id="project-description"></p>
+          <div class="project-facts">
+            <h2 class="label" id="project-skills-heading"></h2>
+            <p class="label muted" id="project-tags"></p>
+          </div>
         </div>
-        <div class="project-visual" id="project-visual" aria-hidden="true">
-          <span class="visual-grid"></span>
-          <span class="visual-orb"></span>
-        </div>
-        <p class="project-page-description" id="project-description"></p>
-        <div class="dialog-block">
-          <h3 id="project-skills-heading"></h3>
-          <div class="tag-list" id="project-tags"></div>
-        </div>
+        <figure class="project-visual" id="project-visual"></figure>
         <div id="project-sections" class="project-sections"></div>
       </div>
     </section>
   </main>
 
-  <footer class="footer container">
-    <span>© <span id="year"></span> Angèle Kaloï</span>
-    <a href="#top" class="back-to-top" data-i18n="footer.backToTop">Retour en haut ↑</a>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="label muted">© <span id="year">2026</span> Angèle Kaloï</p>
+      <a href="#top" class="back-to-top text-link" data-i18n="footer.backToTop">Retour en haut</a>
+    </div>
   </footer>
 
   <div class="lightbox" id="lightbox">
-    <button class="lightbox-close" type="button" data-i18n-attr="aria-label:projectPage.close" aria-label="Fermer">×</button>
-    <img id="lightbox-image" src="" alt="" />
+    <button class="lightbox-close btn" type="button" data-i18n-attr="aria-label:projectPage.close" aria-label="Fermer" data-i18n="projectPage.close">Fermer</button>
   </div>
 </body>
 </html>

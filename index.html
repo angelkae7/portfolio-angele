@@ -6,145 +6,202 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Portfolio d’Angèle Kaloï, designer UX/UI et développeuse front-end, en Master COdUX. Disponible pour un stage du 10 mai au 30 août 2027." />
   <title>Angèle Kaloï, designer UX/UI et développeuse front-end</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Inter:wght@300;400;500;600;700&display=swap"
-    rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preload" href="assets/fonts/league-spartan-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css" />
   <script defer src="assets/js/data.js"></script>
   <script defer src="assets/js/i18n.js"></script>
+  <script defer src="assets/js/templates.js"></script>
   <script defer src="assets/js/nav.js"></script>
   <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/sound.js"></script>
+  <script defer src="assets/js/motion.js"></script>
 </head>
 
 <body>
-  <div class="page-noise" aria-hidden="true"></div>
+  <a class="skip" href="#main">Aller au contenu</a>
 
   <nav class="nav-bar" aria-label="Navigation principale">
     <div class="nav container">
-      <a class="brand" href="#accueil" data-i18n-attr="aria-label:nav.home" aria-label="Retour à l’accueil">
-        <span class="eyebrow">Portfolio 2026</span>
-      </a>
-      <button class="menu-toggle" aria-expanded="false" aria-controls="main-menu" data-i18n-attr="aria-label:nav.menu">Menu</button>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="main-menu" data-i18n-attr="aria-label:nav.menu" aria-label="Menu">Menu</button>
       <div class="nav-links" id="main-menu">
-        <a href="#experiences" data-i18n="nav.experiences">Expériences</a>
         <a href="#projets" data-i18n="nav.projects">Projets</a>
+        <a href="#experiences" data-i18n="nav.experiences">Expériences</a>
         <a href="#apropos" data-i18n="nav.about">À propos</a>
+        <a href="assets/documents/CV_Angele-KALOI.pdf" target="_blank" rel="noreferrer" data-i18n="hero.ctaCv">CV</a>
         <a class="nav-cta" href="#contact" data-i18n="nav.contact">Me contacter</a>
+      </div>
+      <a class="brand" href="#accueil" data-i18n-attr="aria-label:nav.home" aria-label="Retour à l’accueil">Angèle Kaloï</a>
+      <div class="nav-tools">
+        <button class="sound-toggle" type="button" data-sound-toggle aria-pressed="false">Son coupé</button>
         <button class="lang-toggle" type="button">EN</button>
       </div>
     </div>
   </nav>
 
   <header class="hero" id="accueil">
-    <div class="hero-grid container">
-      <div class="hero-portrait-wrap">
-        <div class="portrait-ring">
-          <img src="assets/images/angele-profile.png" alt="Portrait d’Angèle Kaloï" class="hero-portrait" />
-        </div>
-      </div>
-
-      <div class="hero-copy reveal">
-        <h1 data-i18n="hero.greeting">Salut,<br>moi c’est <span>Angèle Kaloï</span></h1>
-        <div class="role-line">
-          <span class="script-word" data-i18n="hero.creative">Créative</span>
-          <span class="role-word" data-i18n="hero.dev">développeuse front-end</span>
-          <b class="role-word">&amp;</b>
-          <span class="role-blur" data-i18n="hero.designer">UX/UI <em>designer</em></span>
-        </div>
-        <p class="availability" data-i18n="hero.availability">Disponible en stage du 10 mai au 30 août 2027</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#projets" data-i18n="hero.ctaProjects">Voir mes projets</a>
-          <a class="btn btn-ghost" href="#contact" data-i18n="hero.ctaContact">Me proposer un stage</a>
-          <a class="btn btn-ghost" href="assets/documents/CV_Angele-KALOI.pdf" target="_blank" rel="noreferrer" data-i18n="hero.ctaCv">Voir mon CV</a>
-        </div>
+    <div class="hero-inner container">
+      <p class="hero-hi small-caps" data-i18n="hero.greeting">Salut,<br>moi c’est Angèle Kaloï,<br>en Master COdUX à Limoges</p>
+      <p class="hero-when small-caps" data-i18n="hero.availability">Disponible en stage<br>du 10 mai au 30 août 2027</p>
+      <p class="hero-side small-caps" data-i18n="hero.side" aria-hidden="true">Recherche, design, code</p>
+      <figure class="hero-shape">
+        <img src="assets/images/angele-profile.png" alt="Portrait d’Angèle Kaloï" width="1254" height="1254" />
+      </figure>
+      <h1 class="hero-title"><span class="t-a" data-i18n="hero.titleA">Designer UX/UI</span> <span class="t-amp" aria-hidden="false">&amp;</span> <span class="t-b" data-i18n="hero.titleB">Front-end</span></h1>
+      <div class="hero-actions">
+        <a class="corner-link" href="#projets" data-i18n="hero.ctaProjects">Voir mes projets</a>
+        <a class="corner-link" href="#contact" data-i18n="hero.ctaContact">Me proposer un stage</a>
       </div>
     </div>
-
-    <div class="hero-shape" aria-hidden="true">
-      <div class="hero-shape-line"></div>
-      <div class="hero-shape-card"></div>
-    </div>
-
-
   </header>
 
-  <main>
-    <section class="section section-experiences container" id="experiences">
-      <p class="eyebrow" data-i18n="experiencesSection.eyebrow">Mon parcours</p>
-      <div class="section-title reveal">
-        <span class="title-script" data-i18n="experiencesSection.script">Mes</span>
-        <h2 data-i18n="experiencesSection.title">expériences</h2>
+  <main id="main">
+    <section class="projects" id="projets" aria-labelledby="projects-title">
+      <div class="works-pin">
+        <div class="container works-head">
+          <h2 id="projects-title" data-split data-i18n="questions.work">Mes projets</h2>
+          
+        </div>
+        <div class="works-viewport" tabindex="0" aria-labelledby="projects-title">
+          <ol id="project-index" class="works"><!-- prerender:projects -->
+      <li class="work" style="--i:0">
+        <a class="work-link" href="projet.html?slug=relier-les-vies" data-peek="assets/images/relier-les-vies-accueil.png">
+          <span class="work-num">001</span>
+          <span class="work-title">Relier les vies</span>
+          <span class="work-meta">Application interactive, OPT-NC</span>
+          <span class="work-desc">Une expérience interactive sur totem retraçant l’histoire des télécommunications en Nouvelle-Calédonie à travers une frise chronologique, des archives, des quiz et une cartographie du réseau.</span>
+        </a>
+      </li>
+      <li class="work" style="--i:1">
+        <a class="work-link" href="projet.html?slug=opt-nc-refonte" data-peek="assets/images/opt-nc-couverture.png">
+          <span class="work-num">002</span>
+          <span class="work-title">Refonte du site institutionnel de l’OPT‑NC</span>
+          <span class="work-meta">Site institutionnel, OPT-NC</span>
+          <span class="work-desc">Refonte complète du site institutionnel de l’OPT-NC afin d’améliorer l’expérience utilisateur, moderniser l’interface et simplifier la gestion des contenus grâce à Drupal.</span>
+        </a>
+      </li>
+      <li class="work" style="--i:2">
+        <a class="work-link" href="projet.html?slug=matchareanc" data-peek="assets/images/matchareanc-home.png">
+          <span class="work-num">003</span>
+          <span class="work-title">MatchAreaNC</span>
+          <span class="work-meta">Application web, Projet personnel</span>
+          <span class="work-desc">Jeu web éducatif permettant d’associer les communes de Nouvelle-Calédonie à leur province. Développé pour sensibiliser les utilisateurs à la géographie du territoire à travers une expérience interactive et ludique.</span>
+        </a>
+      </li>
+      <li class="work" style="--i:3">
+        <a class="work-link" href="projet.html?slug=visualcom-nc-audit" data-peek="assets/images/home-page-visualcom.png">
+          <span class="work-num">004</span>
+          <span class="work-title">Audit et refonte de VisualCom NC</span>
+          <span class="work-meta">Audit UX/UI, Projet auto-initié</span>
+          <span class="work-desc">Audit UX/UI complet et proposition de refonte pour VisualCom NC, agence de communication calédonienne. Projet réalisé en démarche personnelle pour développer ma pratique de l’audit.</span>
+        </a>
+      </li>
+      <li class="work" style="--i:4" id="experimentations">
+        <a class="work-link" href="projet.html?slug=portfolio-immersif" data-peek="assets/images/portfolio-immersif-home.png">
+          <span class="work-num">005</span>
+          <span class="work-title">Mon portfolio IMMERSIF</span>
+          <span class="work-meta">Projet expérimental, Projet personnel</span>
+          <span class="work-desc">Une expérience immersive qui transforme un portfolio en univers interactif. À travers cinq îles thématiques, le visiteur découvre progressivement mon parcours, mes compétences et mes projets grâce à une navigation pensée comme une exploration.</span>
+        </a>
+      </li><!-- /prerender:projects --></ol>
+        </div>
+        <div class="container works-foot" aria-hidden="true"><span class="works-tick"></span><span class="works-count"><span class="works-current">001</span><span class="works-total" hidden>005</span></span><span class="works-bar"><span class="works-bar-fill"></span></span></div>
       </div>
-      <div id="experience-list" class="experience-list"></div>
     </section>
 
-    <section class="section projects-section" id="projets">
+    <section class="experiences" id="experiences" aria-labelledby="exp-title">
       <div class="container">
-        <p class="eyebrow" data-i18n="projectsSection.eyebrow">Ce que j’ai conçu</p>
-        <div class="section-title reveal">
-          <span class="title-script" data-i18n="projectsSection.script">Projets</span>
-          <h2 data-i18n="projectsSection.title">sélectionnés</h2>
-        </div>
-        <div id="featured-projects" class="project-grid"></div>
+        <h2 id="exp-title" data-split data-i18n="questions.experiences">Parcours</h2>
+        <ol id="experience-list" class="timeline"><!-- prerender:experiences -->
+      <li class="tl-item" data-reveal style="--i:0">
+        <p class="tl-when">Freelance, 2026</p>
+        <h3>Relier les Vies, OPT-NC</h3>
+        <p class="tl-role">Designer UX/UI et développeuse front-end</p>
+      </li>
+      <li class="tl-item" data-reveal style="--i:1">
+        <p class="tl-when">Alternance de 13 mois, 2025 à 2026</p>
+        <h3>OPT-NC</h3>
+        <p class="tl-role">Designer UX/UI et développeuse web</p>
+      </li>
+      <li class="tl-item" data-reveal style="--i:2">
+        <p class="tl-when">Stage de 2 mois, 2024</p>
+        <h3>ISEA, Institut des Sciences Exactes et Appliquées</h3>
+        <p class="tl-role">Designer graphique et web</p>
+      </li>
+      <li class="tl-item" data-reveal style="--i:3">
+        <p class="tl-when">Stage d’un mois, 2023</p>
+        <h3>Canal+ Calédonie</h3>
+        <p class="tl-role">Graphiste et motion designer</p>
+      </li><!-- /prerender:experiences --></ol>
       </div>
     </section>
 
-    <section class="section container" id="experimentations">
-      <p class="eyebrow" data-i18n="labSection.eyebrow">Laboratoire personnel</p>
-      <div class="section-title reveal">
-        <span class="title-script" data-i18n="labSection.script">Projets</span>
-        <h2 data-i18n="labSection.title">expérimentaux</h2>
-      </div>
-      <div id="experimental-projects" class="experimental-list"></div>
-    </section>
-
-    <section class="section about-section" id="apropos">
-      <div class="skills-marquee" aria-hidden="true">
-        <div class="skills-marquee-track"></div>
-      </div>
-
+    <section class="about" id="apropos" aria-labelledby="about-title">
       <div class="container about-grid">
-        <div class="about-heading reveal">
-          <p class="eyebrow" data-i18n="about.eyebrow">À propos</p>
-          <h2 data-i18n="about.title">Créer du numérique utile, humain et accessible.</h2>
-        </div>
-
-        <div class="about-copy reveal">
-          <p data-i18n="about.p1"></p>
-          <p data-i18n="about.p2"></p>
-          <p data-i18n="about.p3"></p>
-        </div>
-      </div>
-
-      <ul class="sr-only skills-sr-list" aria-label="Compétences principales"></ul>
-
-      <div class="skills-marquee skills-marquee-reverse" aria-hidden="true">
-        <div class="skills-marquee-track"></div>
+        <h2 class="about-q" id="about-title" data-split data-i18n="questions.about">À propos</h2>
+        <p class="statement" data-i18n="about.title">Créer du numérique utile, humain et accessible.</p>
+        <p class="about-copy" data-i18n="about.p1"><!-- prerender:about.p1 --><strong>Designer UX/UI et développeuse web</strong>, étudiante en <strong>Master COdUX</strong> à l’Université de Limoges, je conçois des <strong>expériences numériques</strong> en combinant analyse des besoins, design d’interface et compétences techniques.<!-- /prerender:about.p1 --></p>
       </div>
     </section>
 
-    <section class="section contact-section" id="contact">
-      <div class="container contact-card reveal">
-        <div>
-          <p class="eyebrow" data-i18n="contact.eyebrow">Contact</p>
-          <h2 data-i18n="contact.title">Un stage, un projet ou une idée à développer ?</h2>
-          <p data-i18n="contact.text">Je cherche un stage de 4 mois, du 10 mai au 30 août 2027, en UX/UI et développement front-end. Écrivez-moi pour en parler.</p>
-        </div>
-        <div class="contact-actions">
-          <a class="btn btn-light" href="mailto:angelekaloi@gmail.com">angelekaloi@gmail.com</a>
-          <a class="text-link" href="assets/documents/CV_Angele-KALOI.pdf" target="_blank" rel="noreferrer" data-i18n="contact.cv">Mon CV ↗</a>
-          <a class="text-link" href="https://www.linkedin.com/in/angele-kaloi" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-          <a class="text-link" href="https://github.com/angelkae7" target="_blank" rel="noreferrer">GitHub ↗</a>
+    <section class="tools" id="outils" aria-labelledby="tools-title">
+      <div class="container">
+        <h2 id="tools-title" data-split data-i18n="questions.tools">Outils</h2>
+        <div id="tool-groups" class="tool-groups"><!-- prerender:tools -->
+      <div class="tool-group" data-reveal style="--i:0">
+        <h3>UX/UI Design</h3>
+        <p>Recherche et tests utilisateurs, Wireframes, Prototypage, Design system, Co-design, Figma</p>
+      </div>
+      <div class="tool-group" data-reveal style="--i:1">
+        <h3>Développement Front-end</h3>
+        <p>HTML/CSS, JavaScript, TypeScript, React, Angular, Vite</p>
+      </div>
+      <div class="tool-group" data-reveal style="--i:2">
+        <h3>Accessibilité</h3>
+        <p>Certification Opquast, RGAA, Navigation au clavier</p>
+      </div>
+      <div class="tool-group" data-reveal style="--i:3">
+        <h3>CMS</h3>
+        <p>Drupal, WordPress</p>
+      </div>
+      <div class="tool-group" data-reveal style="--i:4">
+        <h3>Expériences immersives</h3>
+        <p>Unity, Blender, TouchDesigner, Meta Quest</p>
+      </div>
+      <div class="tool-group" data-reveal style="--i:5">
+        <h3>Création numérique</h3>
+        <p>Suite Adobe, Motion Design, Montage vidéo</p>
+      </div>
+      <div class="tool-group" data-reveal style="--i:6">
+        <h3>Outils</h3>
+        <p>Git/GitHub, Docker, Netlify</p>
+      </div><!-- /prerender:tools --></div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-card">
+          <h2 id="contact-title" data-i18n="contact.title">Un stage, un projet ou une idée à développer ?</h2>
+          <p class="contact-text" data-i18n="contact.text">Je cherche un stage de 4 mois, du 10 mai au 30 août 2027, en UX/UI et développement front-end. Écrivez-moi pour en parler.</p>
+          <button class="contact-mail" type="button" data-copy="angelekaloi@gmail.com">angelekaloi@gmail.com <span class="copy-tag" aria-live="polite"><span data-i18n="contact.copy">Cliquer pour copier</span><span class="copy-done" data-i18n="contact.copied" aria-hidden="true">Copiée</span></span></button>
+          <ul class="contact-links">
+            <li><a class="text-link" href="mailto:angelekaloi@gmail.com" data-i18n="contact.write">Écrire un e-mail</a></li>
+            <li><a class="text-link" href="assets/documents/CV_Angele-KALOI.pdf" target="_blank" rel="noreferrer" data-i18n="contact.cv">Mon CV</a></li>
+            <li><a class="text-link" href="https://www.linkedin.com/in/angele-kaloi" target="_blank" rel="noreferrer">LinkedIn</a></li>
+            <li><a class="text-link" href="https://github.com/angelkae7" target="_blank" rel="noreferrer">GitHub</a></li>
+          </ul>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer container">
-    <span>© <span id="year"></span> Angèle Kaloï</span>
-    <a href="#accueil" class="back-to-top" data-i18n="footer.backToTop">Retour en haut ↑</a>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="label muted">© <span id="year">2026</span> Angèle Kaloï</p>
+      <a href="#accueil" class="back-to-top text-link" data-i18n="footer.backToTop">Retour en haut</a>
+    </div>
   </footer>
 </body>
 

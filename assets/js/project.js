@@ -1,7 +1,7 @@
 function projectBlock(title, text) {
   return `
     <div class="project-block">
-      <h3>${title}</h3>
+      <h2>${title}</h2>
       <p>${text}</p>
     </div>
   `;
@@ -38,9 +38,11 @@ function renderCarousel(media) {
   return `
     <div class="project-carousel" tabindex="0">
       <div class="carousel-track">${slides}</div>
-      <button class="carousel-arrow carousel-prev" type="button" aria-label="${t("projectPage.mediaPrev")}">‹</button>
-      <button class="carousel-arrow carousel-next" type="button" aria-label="${t("projectPage.mediaNext")}">›</button>
-      <div class="carousel-dots">${dots}</div>
+      <div class="carousel-controls">
+        <button class="btn carousel-arrow carousel-prev" type="button">${t("projectPage.mediaPrev")}</button>
+        <div class="carousel-dots">${dots}</div>
+        <button class="btn carousel-arrow carousel-next" type="button">${t("projectPage.mediaNext")}</button>
+      </div>
     </div>
   `;
 }
@@ -74,7 +76,13 @@ function setupLightbox() {
   if (lightbox.dataset.wired) return;
   lightbox.dataset.wired = "true";
 
-  const lightboxImage = document.querySelector("#lightbox-image");
+  let lightboxImage = document.querySelector("#lightbox-image");
+  if (!lightboxImage) {
+    lightboxImage = document.createElement("img");
+    lightboxImage.id = "lightbox-image";
+    lightboxImage.alt = "";
+    lightbox.append(lightboxImage);
+  }
   const sections = document.querySelector("#project-sections");
 
   function unzoom() {
@@ -100,7 +108,7 @@ function setupLightbox() {
   function close() {
     lightbox.classList.remove("is-open");
     unzoom();
-    lightboxImage.src = "";
+    lightboxImage.removeAttribute("src");
     document.body.classList.remove("lightbox-open");
   }
 
@@ -163,7 +171,7 @@ function renderSections(project) {
   }
   if (project.resultats) html += projectBlock(t("projectPage.resultats"), project.resultats[lang]);
   if (project.link) {
-    html += `<a class="btn btn-primary project-link" href="${project.link}" target="_blank" rel="noreferrer">${t("projectPage.viewProject")}</a>`;
+    html += `<a class="btn project-link" href="${project.link}" target="_blank" rel="noreferrer">${t("projectPage.viewProject")}</a>`;
   }
   sections.innerHTML = html;
   setupCarousel();
@@ -178,9 +186,9 @@ function renderProject() {
   if (!project) {
     content.innerHTML = `
       <div class="project-not-found">
-        <p class="eyebrow">${t("projectPage.notFoundEyebrow")}</p>
+        <p class="label muted">${t("projectPage.notFoundEyebrow")}</p>
         <h1>${t("projectPage.notFoundTitle")}</h1>
-        <p><a class="btn btn-primary" href="index.html#projets">${t("projectPage.notFoundCta")}</a></p>
+        <p><a class="btn" href="index.html#projets">${t("projectPage.notFoundCta")}</a></p>
       </div>
     `;
     return;
@@ -190,13 +198,13 @@ function renderProject() {
   document.querySelector("#project-meta").textContent = `${project.category[lang]}, ${project.client[lang]}`;
   document.querySelector("#project-title").textContent = project.title[lang];
   const visual = document.querySelector("#project-visual");
-  visual.classList.add(`accent-${project.accent}`);
+  visual.hidden = !project.image;
   if (project.image) {
     visual.innerHTML = `<img class="project-visual-image" src="${project.image}" alt="" />`;
   }
   document.querySelector("#project-description").textContent = project.description[lang];
   document.querySelector("#project-skills-heading").textContent = t("projectPage.skillsHeading");
-  document.querySelector("#project-tags").innerHTML = project.tags[lang].map(tag => `<span>${tag}</span>`).join("");
+  document.querySelector("#project-tags").textContent = project.tags[lang].join(", ");
   renderSections(project);
   setupLightbox();
 }
