@@ -70,6 +70,7 @@ const translations = {
       write: "Écrire un e-mail",
     },
     footer: { backToTop: "Retour en haut" },
+    cursor: { view: "Voir", copy: "Copier", read: "Lire", write: "Écrire", open: "Ouvrir" },
     intro: { loading: "Chargement", withSound: "Entrer avec le son", without: "Entrer sans le son" },
     projectPage: {
       back: "Retour aux projets",
@@ -161,6 +162,7 @@ const translations = {
       write: "Send an email",
     },
     footer: { backToTop: "Back to top" },
+    cursor: { view: "View", copy: "Copy", read: "Read", write: "Write", open: "Open" },
     intro: { loading: "Loading", withSound: "Enter with sound", without: "Enter without sound" },
     projectPage: {
       back: "Back to projects",

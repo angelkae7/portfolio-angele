@@ -165,6 +165,7 @@ function renderAll() {
   renderTools();
   setupReveal();
   if (relayoutWorks) relayoutWorks();
+  if (window.PortfolioMotion) window.PortfolioMotion.refresh();
 }
 
 applyStaticTranslations();

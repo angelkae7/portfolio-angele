@@ -100,6 +100,41 @@
     knock(land + 0.06, 440); knock(land + 0.12, 660);
   }
 
+  /* Each kind of control has its own voice, all from the same wood and paper. */
+  const sfx = {
+    // A fingertip brushing a sheet of paper: the portrait.
+    brush(t) { burst(t, { f: 4200, f2: 6500, q: 0.8, peak: 0.022, a: 0.05, d: 0.2 }); },
+    // A page flicked: moving to another part of the page.
+    turn(t) { burst(t, { f: 2600, f2: 900, q: 1.2, peak: 0.07, a: 0.008, d: 0.13 }); burst(t + 0.12, { f: 2800, q: 9, peak: 0.12, d: 0.012 }); },
+    // A sheet sliding up: back to the top.
+    up(t) { burst(t, { f: 800, f2: 3600, q: 1.2, peak: 0.07, a: 0.06, d: 0.14 }); knock(t + 0.2, 880); },
+    // Paper unfolding: opening the CV.
+    unfold(t) { burst(t, { f: 3000, q: 2, peak: 0.09, d: 0.03 }); burst(t + 0.06, { f: 2200, q: 2, peak: 0.07, d: 0.04 }); burst(t + 0.1, { f: 1500, f2: 3000, q: 1, peak: 0.04, a: 0.02, d: 0.1 }); },
+    // A pencil on paper: writing an e-mail.
+    scribble(t) { for (let i = 0; i < 5; i++) burst(t + i * 0.028 + Math.random() * 0.01, { type: "highpass", f: 3600 + Math.random() * 1200, peak: 0.035, a: 0.004, d: 0.02 }); },
+    // Two knocks going down: leaving for another site.
+    out(t) { knock(t, 990); knock(t + 0.08, 660); },
+    // A small wooden chord: the main calls to action.
+    primary(t) { knock(t, 523.25); knock(t + 0.012, 783.99); tone(t, { f: 261.63, peak: 0.12, d: 0.3 }); },
+    // A knock and paper: opening a project.
+    open(t) { knock(t, 587.33); burst(t + 0.03, { f: 1200, f2: 3200, q: 1.4, peak: 0.05, a: 0.03, d: 0.12 }); },
+    // Sound on rises, sound off falls and fades.
+    soundOn(t) { knock(t, 660); knock(t + 0.07, 880); },
+    soundOff(t) { knock(t, 520); tone(t + 0.07, { f: 390, f2: 360, peak: 0.08, d: 0.1 }); },
+    // Two dry clicks: switching language.
+    flip(t) { burst(t, { f: 2600, q: 8, peak: 0.25, d: 0.012 }); burst(t + 0.05, { f: 3300, q: 8, peak: 0.25, d: 0.012 }); },
+    // A drawer: the phone menu opens high, closes low.
+    menuOpen(t) { knock(t, 740); burst(t, { f: 1500, f2: 2600, q: 1, peak: 0.04, a: 0.02, d: 0.08 }); },
+    menuClose(t) { knock(t, 494); },
+    // A breath of a tick when the pointer reaches a link.
+    whisper(t) { burst(t, { f: 5200, q: 7, peak: 0.07, d: 0.007 }); }
+  };
+
+  function play(name) {
+    const t = ready(); if (t === null || !sfx[name]) return;
+    sfx[name](t);
+  }
+
   function setEnabled(on) {
     enabled = !!on;
     try { sessionStorage.setItem("sound", enabled ? "on" : "off"); } catch (e) {}
@@ -111,5 +146,5 @@
     });
   }
 
-  root.PortfolioSound = { tick, hover, click, chime, arrival, setEnabled, isOn: () => enabled };
+  root.PortfolioSound = { tick, hover, click, chime, arrival, play, setEnabled, isOn: () => enabled };
 })(window);
