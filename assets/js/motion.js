@@ -138,7 +138,7 @@
       inside = true;
       img.src = link.dataset.peek;
       peek.classList.add("is-on");
-      S.tick(1.1);
+      S.hover();
       if (!frame) frame = requestAnimationFrame(loop);
     });
     section.addEventListener("pointerout", e => {
