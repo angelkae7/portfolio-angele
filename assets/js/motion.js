@@ -205,7 +205,23 @@
     });
   }
 
+  /* The journey: one soft tick as the line reaches each date. */
+  function setupJourney() {
+    const list = document.querySelector(".timeline");
+    if (!list || still.matches || !("IntersectionObserver" in window)) return;
+    const watch = new IntersectionObserver(entries => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      watch.disconnect();
+      if (window.matchMedia("(max-width: 40rem)").matches) return;
+      list.querySelectorAll(".tl-item").forEach((item, i) => {
+        setTimeout(() => window.PortfolioSound && window.PortfolioSound.tick(1 + i * 0.12), i * 350);
+      });
+    }, { rootMargin: "0px 0px -10% 0px" });
+    watch.observe(list);
+  }
+
   setupSoundToggle();
+  setupJourney();
   setupIntro();
   setupPeek();
   setupPortrait();
